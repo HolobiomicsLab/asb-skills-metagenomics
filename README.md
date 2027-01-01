@@ -102,6 +102,24 @@ cp -R asb-skills-metagenomics/collections/metagenomics/v1/leaves/metagenome-asse
 
 The search script below prints the slug of each match.
 
+## Query without installing
+
+Release `metagenomics-v1.1.1` is also served by the read-only ASB MCP service, together with the nine other collections. The service needs no key and installs nothing:
+
+```bash
+claude mcp add --transport http asb https://holobiomicslab.cnrs.fr/asb/mcp.php
+```
+
+As surveyed on 2027-01-01, the service serves 2,727 of the 2,754 records of this release: 838 can be read in full, and 1,889 are described with a link to their released file in this repository, pinned to commit `f80de2b79644`. The other 27 records are not indexed by the service. A readable text is no proof of scientific validity: check each step against the cited paper.
+
+For example, the tool `search_skills` called with
+
+```json
+{"goal": "benchmarking", "domain": "metagenomics", "limit": 3}
+```
+
+returned 140 records on that date. The [guide of the service](https://github.com/HolobiomicsLab/asb-skill-collections/blob/main/docs/remote-service.md) describes its five tools, its limits and what the three states of a record mean. To browse by hand, open the [page of this collection](https://holobiomicslab.cnrs.fr/asb/collections/metagenomics/).
+
 ## Search offline
 
 The search script needs only the Python standard library.
